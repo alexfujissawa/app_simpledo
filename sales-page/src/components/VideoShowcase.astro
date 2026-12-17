@@ -1,0 +1,245 @@
+---
+// Player interativo de demonstração em vídeo (cenas animadas do app em tempo real)
+---
+
+<section id="videos" class="py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+  <div class="text-center max-w-2xl mx-auto mb-12">
+    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5EBE1] border border-[#E8DCCF] text-[#8C7355] text-xs font-bold uppercase tracking-wider mb-3">
+      Veja na prática
+    </span>
+    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">
+      Como funciona em <span class="text-[#8C7355]">30 segundos</span>
+    </h2>
+    <p class="mt-3 text-stone-600 text-base sm:text-lg">
+      Assista à demonstração interativa do app e entenda por que começar com poucos minutos por dia muda tudo.
+    </p>
+  </div>
+
+  <!-- Interactive Video Reel Player -->
+  <div class="bg-stone-900 text-white rounded-[2rem] p-5 sm:p-8 shadow-2xl border border-stone-800 overflow-hidden">
+    <div class="grid lg:grid-cols-12 gap-6 items-center">
+      <!-- Left: Animated Video Viewport -->
+      <div class="lg:col-span-7 relative bg-[#141210] rounded-2xl border border-stone-800 overflow-hidden aspect-video flex flex-col justify-between p-5 sm:p-7">
+        <!-- Top player bar -->
+        <div class="flex items-center justify-between z-10">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
+            <span id="video-scene-badge" class="text-[11px] font-bold uppercase tracking-wider text-stone-300">
+              Cena 01 · O Contador Diário
+            </span>
+          </div>
+          <button
+            type="button"
+            id="video-play-toggle"
+            class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition cursor-pointer"
+          >
+            ⏸ Pausar
+          </button>
+        </div>
+
+        <!-- Animated Scenes Container -->
+        <div class="my-auto py-4">
+          <!-- Scene 1: Counter -->
+          <div id="scene-1" class="video-scene flex flex-col sm:flex-row items-center justify-center gap-6">
+            <div class="relative w-32 h-32 flex items-center justify-center shrink-0">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="50" stroke="#292524" stroke-width="8" fill="transparent" />
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="50"
+                  stroke="#C4A47C"
+                  stroke-width="8"
+                  stroke-dasharray="314"
+                  stroke-dashoffset="110"
+                  stroke-linecap="round"
+                  fill="transparent"
+                />
+              </svg>
+              <div class="absolute text-center">
+                <div class="text-2xl font-extrabold text-white">10 min</div>
+                <div class="text-[10px] text-stone-400">por dia</div>
+              </div>
+            </div>
+            <div class="text-center sm:text-left max-w-xs">
+              <p class="text-xs font-bold text-[#C4A47C] uppercase tracking-wider">Passo 1</p>
+              <h4 class="text-lg sm:text-xl font-bold mt-1">Defina seu tempo possível hoje</h4>
+              <p class="text-xs sm:text-sm text-stone-400 mt-1.5">
+                Sem metas impossíveis. Comece com 5 ou 10 minutos e ajuste sempre que quiser até 240 min.
+              </p>
+            </div>
+          </div>
+
+          <!-- Scene 2: Audio & Reader -->
+          <div id="scene-2" class="video-scene hidden flex-col sm:flex-row items-center justify-center gap-6">
+            <div class="bg-[#FAF8F5] text-stone-900 rounded-2xl p-4 w-56 shadow-lg shrink-0">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[10px] font-bold text-[#8C7355]">SALMOS 23:1</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#F5EBE1] text-[#8C7355] font-bold">Áudio ON</span>
+              </div>
+              <p class="text-xs leading-relaxed font-serif text-stone-800">
+                "O Senhor é o meu pastor; nada me faltará."
+              </p>
+              <div class="mt-3 flex items-end gap-1 h-5">
+                <span class="eq-bar w-1.5 bg-[#8C7355] rounded-full" style="animation-delay:0s"></span>
+                <span class="eq-bar w-1.5 bg-[#8C7355] rounded-full" style="animation-delay:0.2s"></span>
+                <span class="eq-bar w-1.5 bg-[#8C7355] rounded-full" style="animation-delay:0.4s"></span>
+                <span class="eq-bar w-1.5 bg-[#8C7355] rounded-full" style="animation-delay:0.1s"></span>
+                <span class="eq-bar w-1.5 bg-[#8C7355] rounded-full" style="animation-delay:0.3s"></span>
+                <span class="ml-2 text-[10px] font-bold text-stone-500">Ouvindo em PT-BR...</span>
+              </div>
+            </div>
+            <div class="text-center sm:text-left max-w-xs">
+              <p class="text-xs font-bold text-[#C4A47C] uppercase tracking-wider">Passo 2</p>
+              <h4 class="text-lg sm:text-xl font-bold mt-1">Leia ou ouça no caminho</h4>
+              <p class="text-xs sm:text-sm text-stone-400 mt-1.5">
+                Áudio integrado nos 1.189 capítulos para dias corridos no trânsito, caminhada ou antes de dormir.
+              </p>
+            </div>
+          </div>
+
+          <!-- Scene 3: Streak & Habit -->
+          <div id="scene-3" class="video-scene hidden flex-col sm:flex-row items-center justify-center gap-6">
+            <div class="bg-stone-800/90 border border-stone-700 rounded-2xl p-4 w-56 shrink-0 text-center">
+              <div class="text-2xl mb-1">🔥 21 dias</div>
+              <p class="text-xs text-stone-300 font-semibold">Sequência ativa!</p>
+              <div class="grid grid-cols-7 gap-1 mt-3">
+                {['S','T','Q','Q','S','S','D'].map((d) => (
+                  <div class="flex flex-col items-center gap-1">
+                    <span class="text-[9px] text-stone-400">{d}</span>
+                    <span class="w-5 h-5 rounded-full bg-emerald-500/90 text-[10px] font-bold flex items-center justify-center text-white">✓</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div class="text-center sm:text-left max-w-xs">
+              <p class="text-xs font-bold text-[#C4A47C] uppercase tracking-wider">Passo 3</p>
+              <h4 class="text-lg sm:text-xl font-bold mt-1">O hábito se forma naturalmente</h4>
+              <p class="text-xs sm:text-sm text-stone-400 mt-1.5">
+                Um clique em "Lido hoje" salva seu progresso nos 66 livros e mantém sua chama acesa.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Progress Bar -->
+        <div class="space-y-1.5 z-10">
+          <div class="w-full h-1.5 bg-stone-800 rounded-full overflow-hidden">
+            <div id="video-progress-bar" class="h-full bg-[#C4A47C] transition-all duration-300" style="width: 33%"></div>
+          </div>
+          <div class="flex justify-between text-[10px] text-stone-400 font-medium">
+            <span>Demonstração interativa SimpleDo</span>
+            <span id="video-timer">00:10 / 00:30</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Scene Selector Cards -->
+      <div class="lg:col-span-5 space-y-3">
+        <button
+          type="button"
+          data-scene="1"
+          class="scene-tab w-full text-left p-4 rounded-2xl border border-[#C4A47C] bg-stone-800/80 transition cursor-pointer"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-[#C4A47C]">01 · CONTADOR INTELIGENTE</span>
+            <span class="text-[11px] text-stone-400">0:00 – 0:10</span>
+          </div>
+          <p class="text-sm font-bold text-white mt-1">Comece com 5 a 20 min no seu ritmo</p>
+          <p class="text-xs text-stone-400 mt-0.5">O app calcula exatamente quanto ler hoje sem sobrecarga.</p>
+        </button>
+
+        <button
+          type="button"
+          data-scene="2"
+          class="scene-tab w-full text-left p-4 rounded-2xl border border-stone-800 bg-stone-800/40 hover:bg-stone-800/70 transition cursor-pointer"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-stone-400">02 · ÁUDIO & LEITURA LIMPA</span>
+            <span class="text-[11px] text-stone-400">0:10 – 0:20</span>
+          </div>
+          <p class="text-sm font-bold text-white mt-1">Botão Play em todos os 1.189 capítulos</p>
+          <p class="text-xs text-stone-400 mt-0.5">Versões Almeida e Bíblia Livre com destaques coloridos.</p>
+        </button>
+
+        <button
+          type="button"
+          data-scene="3"
+          class="scene-tab w-full text-left p-4 rounded-2xl border border-stone-800 bg-stone-800/40 hover:bg-stone-800/70 transition cursor-pointer"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-stone-400">03 · HÁBITO TODOS OS DIAS</span>
+            <span class="text-[11px] text-stone-400">0:20 – 0:30</span>
+          </div>
+          <p class="text-sm font-bold text-white mt-1">Acompanhe sua sequência e os 66 livros</p>
+          <p class="text-xs text-stone-400 mt-0.5">Veja seu progresso crescer dia após dia sem perder o foco.</p>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll('.scene-tab');
+  const scenes = [
+    document.getElementById('scene-1'),
+    document.getElementById('scene-2'),
+    document.getElementById('scene-3'),
+  ];
+  const progressBar = document.getElementById('video-progress-bar');
+  const badge = document.getElementById('video-scene-badge');
+  const timerEl = document.getElementById('video-timer');
+  const playToggle = document.getElementById('video-play-toggle');
+
+  const sceneLabels = [
+    'Cena 01 · O Contador Diário',
+    'Cena 02 · Leitura & Áudio Integrado',
+    'Cena 03 · Hábito & Sequência',
+  ];
+
+  let activeScene = 1;
+  let playing = true;
+
+  function showScene(num: number) {
+    activeScene = num;
+    scenes.forEach((el, idx) => {
+      if (!el) return;
+      if (idx + 1 === num) {
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      } else {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+    });
+
+    tabs.forEach((tab, idx) => {
+      const isCurrent = idx + 1 === num;
+      tab.className = isCurrent
+        ? 'scene-tab w-full text-left p-4 rounded-2xl border border-[#C4A47C] bg-stone-800/80 transition cursor-pointer'
+        : 'scene-tab w-full text-left p-4 rounded-2xl border border-stone-800 bg-stone-800/40 hover:bg-stone-800/70 transition cursor-pointer';
+    });
+
+    if (progressBar) progressBar.style.width = `${num * 33.33}%`;
+    if (badge) badge.textContent = sceneLabels[num - 1];
+    if (timerEl) timerEl.textContent = `00:${num * 10} / 00:30`;
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const num = Number((tab as HTMLElement).dataset.scene || 1);
+      showScene(num);
+    });
+  });
+
+  playToggle?.addEventListener('click', () => {
+    playing = !playing;
+    playToggle.textContent = playing ? '⏸ Pausar' : '▶ Reproduzir';
+  });
+
+  setInterval(() => {
+    if (!playing) return;
+    const next = activeScene >= 3 ? 1 : activeScene + 1;
+    showScene(next);
+  }, 4500);
+</script>

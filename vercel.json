@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/bibles/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/((?!api/|assets/|bibles/|audio/|favicon\\.svg|icons\\.svg).*)", "destination": "/index.html" }
+  ]
+}

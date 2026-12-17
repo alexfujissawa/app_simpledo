@@ -1,0 +1,372 @@
+---
+import Layout from '../layouts/Layout.astro';
+import InteractiveCounter from '../components/InteractiveCounter.astro';
+import VideoShowcase from '../components/VideoShowcase.astro';
+
+const APP_URL = 'https://app-simpledo.vercel.app';
+const CHECKOUT_URL = 'https://mpago.la/29jvJ3m';
+
+const plans = [
+  {
+    id: 'monthly',
+    name: 'Plano Mensal',
+    price: 'R$ 9,90',
+    period: '/mês',
+    subtitle: 'Flexibilidade total, cancele quando quiser',
+    popular: false,
+    checkoutUrl: 'https://mpago.la/29jvJ3m',
+    features: [
+      'Contador inteligente de 5 a 240 min/dia',
+      'Versões Almeida e Bíblia Livre completas',
+      'Áudio integrado nos 1.189 capítulos',
+      'Planos Corrido e Intercalado (VT + NT)',
+      'Destaques coloridos e progresso nos 66 livros',
+    ],
+  },
+  {
+    id: 'annual',
+    name: 'Plano Anual',
+    price: 'R$ 69,90',
+    period: '/ano',
+    subtitle: 'Equivalente a R$ 5,83/mês (Economize 41%)',
+    popular: true,
+    badge: 'Melhor custo-benefício',
+    checkoutUrl: 'https://mpago.la/32e2iw6',
+    features: [
+      'Tudo do plano Mensal com 41% de desconto',
+      'Contador inteligente de 5 a 240 min/dia',
+      'Áudio integrado nos 1.189 capítulos',
+      'Planos Corrido e Intercalado (VT + NT)',
+      'Destaques coloridos e progresso nos 66 livros',
+    ],
+  },
+];
+
+const faqs = [
+  {
+    q: 'E se eu só tiver 5 ou 10 minutos por dia?',
+    a: 'O SimpleDo foi criado exatamente para isso. Você não precisa começar lendo 1 hora por dia — comece com 5 minutos, crie o hábito de abrir a Palavra todos os dias e aumente quando quiser.',
+  },
+  {
+    q: 'Posso testar antes de pagar?',
+    a: 'Sim! Você tem 7 dias grátis para experimentar o contador, os planos de leitura e o áudio integrado sem compromisso.',
+  },
+  {
+    q: 'Funciona no celular e no computador?',
+    a: 'Sim, o SimpleDo é um Web App moderno que funciona direto no navegador do seu celular, tablet ou computador, salvando seu progresso na nuvem.',
+  },
+  {
+    q: 'Como funciona o áudio?',
+    a: 'Todos os 1.189 capítulos possuem botão Play em português para você ouvir no trânsito, caminhando ou antes de dormir.',
+  },
+];
+---
+
+<Layout>
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-[#FAF8F5]/85 backdrop-blur-md border-b border-[#E8DCCF]/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-[#8C7355] text-white flex items-center justify-center font-extrabold text-lg shadow-xs">
+          S
+        </div>
+        <div>
+          <span class="font-extrabold text-stone-900 tracking-tight text-lg leading-none block">SimpleDo</span>
+          <span class="text-[10px] font-semibold text-[#8C7355] tracking-wide">A BÍBLIA NO SEU RITMO</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-stone-600">
+        <a href="#simulador" class="hover:text-[#8C7355] transition">Contador</a>
+        <a href="#videos" class="hover:text-[#8C7355] transition">Vídeo</a>
+        <a href="#beneficios" class="hover:text-[#8C7355] transition">Recursos</a>
+        <a href="#planos" class="hover:text-[#8C7355] transition">Planos</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a
+          href={APP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex px-4 py-2 rounded-full border border-[#E8DCCF] bg-white hover:border-[#8C7355] text-xs font-bold text-stone-800 transition"
+        >
+          Entrar no App
+        </a>
+        <a
+          href={CHECKOUT_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2 rounded-full bg-[#8C7355] hover:bg-[#7A6247] text-white text-xs sm:text-sm font-bold shadow-sm transition"
+        >
+          Começar agora
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section com Contador Interativo em Destaque -->
+    <section id="simulador" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5EBE1] border border-[#E8DCCF] text-[#8C7355] text-xs font-bold">
+            <span>✨ 7 dias grátis · Sem culpa, sem atrasos</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-stone-900 leading-[1.08]">
+            A Bíblia no seu ritmo. <br class="hidden sm:inline" />
+            <span class="text-[#8C7355]">Comece com pouco</span>, mas comece hoje.
+          </h1>
+
+          <p class="text-base sm:text-lg text-stone-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
+            Você não precisa de 1 hora livre para criar o hábito de ler a Bíblia todos os dias. Com o
+            <strong class="text-stone-900">Contador Inteligente do SimpleDo</strong>, você escolhe de
+            <strong class="text-stone-900">5 a 240 minutos por dia</strong> — e o app ajusta a leitura à sua rotina real.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+            <a
+              href={CHECKOUT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-[#8C7355] hover:bg-[#7A6247] text-white font-bold text-base shadow-lg shadow-[#8C7355]/25 transition text-center"
+            >
+              Garantir meu acesso agora →
+            </a>
+            <a
+              href={APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white border border-[#E8DCCF] hover:border-[#8C7355] text-stone-800 font-bold text-base transition text-center"
+            >
+              Testar 7 dias grátis
+            </a>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs font-semibold text-stone-500">
+            <span>✓ 66 livros completos</span>
+            <span>✓ Áudio em todos os capítulos</span>
+            <span>✓ Progresso salvo na nuvem</span>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Counter Showcase -->
+        <div class="lg:col-span-6">
+          <InteractiveCounter />
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Imagem Real do Contador + Filosofia do Hábito -->
+    <section class="py-16 px-4 sm:px-6 bg-white border-y border-[#E8DCCF]/70">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-[2rem] overflow-hidden border border-[#E8DCCF] shadow-xl bg-[#FAF8F5]">
+            <img
+              src="/images/contador-simpledo.jpg"
+              alt="Interface do Contador Diário SimpleDo no celular mostrando 15 minutos de meta diária"
+              class="w-full h-auto object-cover"
+              loading="lazy"
+            />
+          </div>
+          <!-- Floating badge -->
+          <div class="hidden sm:flex absolute -bottom-4 -right-4 bg-stone-900 text-white px-4 py-3 rounded-2xl shadow-xl items-center gap-3 animate-float-slow">
+            <span class="text-2xl">🔥</span>
+            <div>
+              <p class="text-xs font-extrabold">Constância vence intensidade</p>
+              <p class="text-[11px] text-stone-300">5 min/dia = 30 horas por ano na Palavra</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5EBE1] text-[#8C7355] text-xs font-bold uppercase tracking-wider">
+            Por que o contador funciona
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">
+            Pare de desistir de planos rígidos. <span class="text-[#8C7355]">O importante é começar.</span>
+          </h2>
+          <p class="text-stone-600 text-base leading-relaxed">
+            A maioria das pessoas abandona a leitura bíblica na segunda semana porque tenta ler demais de uma vez e acumula dias atrasados.
+          </p>
+          <p class="text-stone-600 text-base leading-relaxed">
+            No <strong class="text-stone-900">SimpleDo</strong>, o contador visual mostra exatamente sua meta possível para hoje. Leu 5 ou 10 minutos? Marque como lido, acenda sua sequência diária e volte amanhã com alegria.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-3 pt-2">
+            <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E8DCCF]">
+              <p class="text-sm font-extrabold text-stone-900">⏱️ Ajuste em 1 toque</p>
+              <p class="text-xs text-stone-600 mt-1">Dia corrido? Reduza para 5 min. Fim de semana livre? Aumente para 30 ou 60 min.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#FAF8F5] border border-[#E8DCCF]">
+              <p class="text-sm font-extrabold text-stone-900">🎧 Áudio quando precisar</p>
+              <p class="text-xs text-stone-600 mt-1">Aperte o Play e ouça os capítulos em português enquanto se desloca.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Vídeo Interativo -->
+    <VideoShowcase />
+
+    <!-- Benefícios -->
+    <section id="beneficios" class="py-16 px-4 sm:px-6 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">
+          Feito para transformar leitura em <span class="text-[#8C7355]">hábito diário</span>
+        </h2>
+        <p class="mt-3 text-stone-600">
+          Simples, bonito e sem distrações. Tudo pensado para você abrir todos os dias.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="bg-white p-6 rounded-3xl border border-[#E8DCCF] shadow-xs">
+          <div class="w-11 h-11 rounded-2xl bg-[#F5EBE1] text-[#8C7355] flex items-center justify-center text-xl mb-4">⏱️</div>
+          <h3 class="text-lg font-bold text-stone-900">Contador de 5 a 240 min</h3>
+          <p class="text-sm text-stone-600 mt-1.5">Você decide quantos minutos pode dedicar hoje e o app calcula sua porção exata de leitura.</p>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-[#E8DCCF] shadow-xs">
+          <div class="w-11 h-11 rounded-2xl bg-[#F5EBE1] text-[#8C7355] flex items-center justify-center text-xl mb-4">📖</div>
+          <h3 class="text-lg font-bold text-stone-900">Almeida & Bíblia Livre</h3>
+          <p class="text-sm text-stone-600 mt-1.5">Os 66 livros completos com escolha de plano Corrido (Gênesis a Apocalipse) ou Intercalado.</p>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-[#E8DCCF] shadow-xs">
+          <div class="w-11 h-11 rounded-2xl bg-[#F5EBE1] text-[#8C7355] flex items-center justify-center text-xl mb-4">🔊</div>
+          <h3 class="text-lg font-bold text-stone-900">Áudio em 1.189 capítulos</h3>
+          <p class="text-sm text-stone-600 mt-1.5">Ouça a Palavra em português em qualquer página, com ritmo Lento, Médio ou Rápido.</p>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-[#E8DCCF] shadow-xs">
+          <div class="w-11 h-11 rounded-2xl bg-[#F5EBE1] text-[#8C7355] flex items-center justify-center text-xl mb-4">🔥</div>
+          <h3 class="text-lg font-bold text-stone-900">Sequência de dias</h3>
+          <p class="text-sm text-stone-600 mt-1.5">Acompanhe sua constância diária e veja sua chama crescer a cada dia lido.</p>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-[#E8DCCF] shadow-xs">
+          <div class="w-11 h-11 rounded-2xl bg-[#F5EBE1] text-[#8C7355] flex items-center justify-center text-xl mb-4">🖍️</div>
+          <h3 class="text-lg font-bold text-stone-900">Destaques & WhatsApp</h3>
+          <p class="text-sm text-stone-600 mt-1.5">Marque versículos importantes com cores e compartilhe com amigos e família em 1 clique.</p>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-[#E8DCCF] shadow-xs">
+          <div class="w-11 h-11 rounded-2xl bg-[#F5EBE1] text-[#8C7355] flex items-center justify-center text-xl mb-4">☁️</div>
+          <h3 class="text-lg font-bold text-stone-900">Sincronizado na nuvem</h3>
+          <p class="text-sm text-stone-600 mt-1.5">Comece no celular de manhã e continue no computador à noite sem perder onde parou.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Planos & Checkout -->
+    <section id="planos" class="py-20 px-4 sm:px-6 bg-white border-t border-[#E8DCCF]/70">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5EBE1] border border-[#E8DCCF] text-[#8C7355] text-xs font-bold uppercase tracking-wider mb-3">
+            Escolha seu plano
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">
+            Invista no hábito mais importante do seu dia
+          </h2>
+          <p class="mt-3 text-stone-600">
+            Comece hoje com garantia e acesso imediato. Pagamento seguro via Mercado Pago.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto items-stretch">
+          {plans.map((plan) => (
+            <div
+              class={`rounded-3xl p-7 flex flex-col justify-between transition ${
+                plan.popular
+                  ? 'bg-stone-900 text-white border-2 border-[#8C7355] shadow-2xl md:-translate-y-2'
+                  : 'bg-[#FAF8F5] text-stone-900 border border-[#E8DCCF]'
+              }`}
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <h3 class="text-xl font-extrabold">{plan.name}</h3>
+                  {plan.badge && (
+                    <span class="px-3 py-1 rounded-full bg-[#8C7355] text-white text-[11px] font-bold">
+                      {plan.badge}
+                    </span>
+                  )}
+                </div>
+
+                <div class="flex items-baseline gap-1.5 my-4">
+                  <span class="text-4xl font-extrabold tracking-tight">{plan.price}</span>
+                  <span class={`text-sm font-medium ${plan.popular ? 'text-stone-300' : 'text-stone-500'}`}>
+                    {plan.period}
+                  </span>
+                </div>
+
+                <p class={`text-xs mb-6 ${plan.popular ? 'text-stone-300' : 'text-stone-600'}`}>
+                  {plan.subtitle}
+                </p>
+
+                <ul class="space-y-3 mb-8">
+                  {plan.features.map((feat) => (
+                    <li class="flex items-start gap-2.5 text-sm">
+                      <span class="text-[#8C7355] font-bold mt-0.5">✓</span>
+                      <span class={plan.popular ? 'text-stone-200' : 'text-stone-700'}>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <a
+                href={plan.checkoutUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={`w-full py-3.5 px-5 rounded-2xl font-bold text-sm text-center transition block ${
+                  plan.popular
+                    ? 'bg-[#8C7355] hover:bg-[#9D8262] text-white shadow-lg'
+                    : 'bg-stone-900 hover:bg-stone-800 text-white'
+                }`}
+              >
+                Assinar {plan.name} →
+              </a>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-10 text-center">
+          <a
+            href={APP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-sm font-bold text-[#8C7355] hover:underline"
+          >
+            Ou experimente primeiro por 7 dias grátis no app →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-16 px-4 sm:px-6 max-w-3xl mx-auto">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-center text-stone-900 mb-8">
+        Dúvidas frequentes
+      </h2>
+      <div class="space-y-3">
+        {faqs.map((item) => (
+          <details class="group bg-white border border-[#E8DCCF] rounded-2xl p-5">
+            <summary class="font-bold text-stone-900 cursor-pointer list-none flex items-center justify-between gap-4">
+              <span>{item.q}</span>
+              <span class="text-[#8C7355] font-extrabold group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-stone-600 leading-relaxed">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#E8DCCF] py-10 px-4 sm:px-6 text-center text-xs text-stone-500">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-semibold text-stone-700">SimpleDo — A Bíblia no seu ritmo.</p>
+      <div class="flex items-center gap-4">
+        <a href={APP_URL} target="_blank" rel="noopener noreferrer" class="hover:text-[#8C7355]">Abrir Web App</a>
+        <a href={CHECKOUT_URL} target="_blank" rel="noopener noreferrer" class="hover:text-[#8C7355]">Checkout Seguro</a>
+      </div>
+    </div>
+  </footer>
+</Layout>

@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #FAF8F5;
+    color: #1C1917;
+  }
+}
+
+.font-serif {
+  font-family: 'Lora', 'Merriweather', Georgia, serif;
+}
+
+/* Range slider editorial bronze SimpleDo */
+input[type="range"].simpledo-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 7px;
+  border-radius: 999px;
+  background: #E7E0D6;
+  outline: none;
+}
+
+input[type="range"].simpledo-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #8C7355;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(140, 115, 85, 0.35);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].simpledo-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: #785E3B;
+}
+
+input[type="range"].simpledo-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #8C7355;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(140, 115, 85, 0.35);
+  cursor: pointer;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

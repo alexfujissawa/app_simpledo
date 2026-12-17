@@ -1,0 +1,305 @@
+---
+// Simulador interativo do Contador Diário do SimpleDo (5 a 240 min/dia)
+const presets = [5, 10, 15, 20, 30, 60, 120];
+---
+
+<div
+  id="interactive-counter"
+  class="relative bg-white/90 backdrop-blur-md border border-[#E8DCCF] rounded-[2rem] p-6 sm:p-8 shadow-xl shadow-stone-900/5"
+>
+  <!-- Top bar -->
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+    <div>
+      <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#8C7355]">
+        <span class="w-2 h-2 rounded-full bg-[#8C7355] animate-pulse"></span>
+        Simulador ao vivo
+      </span>
+      <h3 class="text-lg font-extrabold text-stone-900">Teste seu ritmo agora</h3>
+    </div>
+
+    <div
+      id="sim-streak-badge"
+      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F5EBE1] border border-[#E8DCCF] text-[#8C7355] text-xs font-bold transition-all"
+    >
+      <span>🔥</span>
+      <span id="sim-streak-text">1 dia seguido</span>
+    </div>
+  </div>
+
+  <!-- Circular Counter -->
+  <div class="flex flex-col items-center justify-center py-2">
+    <div class="relative w-56 h-56 sm:w-60 sm:h-60 flex items-center justify-center">
+      <div class="absolute inset-3 rounded-full bg-[#8C7355]/5 animate-pulse-ring pointer-events-none"></div>
+      <svg class="w-full h-full -rotate-90" viewBox="0 0 200 200">
+        <circle
+          cx="100"
+          cy="100"
+          r="84"
+          stroke="#E8E2D9"
+          stroke-width="12"
+          fill="transparent"
+        />
+        <circle
+          id="sim-progress-ring"
+          cx="100"
+          cy="100"
+          r="84"
+          stroke="#8C7355"
+          stroke-width="12"
+          stroke-dasharray="527.79"
+          stroke-dashoffset="422"
+          stroke-linecap="round"
+          fill="transparent"
+          class="transition-all duration-500 ease-out"
+        />
+      </svg>
+
+      <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="sim-minus"
+            aria-label="Diminuir 5 minutos"
+            class="w-7 h-7 rounded-full bg-stone-100 hover:bg-[#F5EBE1] text-stone-700 hover:text-[#8C7355] font-bold text-sm flex items-center justify-center transition cursor-pointer"
+          >
+            -
+          </button>
+          <span
+            id="sim-minutes-display"
+            class="text-4xl sm:text-5xl font-extrabold tracking-tight text-stone-900 tabular-nums min-w-[92px]"
+          >
+            10 min
+          </span>
+          <button
+            type="button"
+            id="sim-plus"
+            aria-label="Aumentar 5 minutos"
+            class="w-7 h-7 rounded-full bg-stone-100 hover:bg-[#F5EBE1] text-stone-700 hover:text-[#8C7355] font-bold text-sm flex items-center justify-center transition cursor-pointer"
+          >
+            +
+          </button>
+        </div>
+        <span id="sim-status-label" class="text-xs text-stone-500 font-semibold mt-1">
+          meta de hoje
+        </span>
+
+        <!-- Speed pills -->
+        <div class="mt-3 inline-flex items-center gap-1 p-1 rounded-full bg-[#FAF8F5] border border-stone-200">
+          <button type="button" data-speed="slow" class="speed-btn px-2 py-0.5 rounded-full text-[10px] font-bold text-stone-500 hover:text-stone-900 transition cursor-pointer">
+            Lento
+          </button>
+          <button type="button" data-speed="medium" class="speed-btn px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#8C7355] text-white transition cursor-pointer">
+            Médio
+          </button>
+          <button type="button" data-speed="fast" class="speed-btn px-2 py-0.5 rounded-full text-[10px] font-bold text-stone-500 hover:text-stone-900 transition cursor-pointer">
+            Rápido
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slider + Quick Presets -->
+  <div class="mt-4 space-y-3">
+    <div class="flex items-center justify-between text-xs font-semibold text-stone-500">
+      <span>5 min (comece leve)</span>
+      <span>240 min (imersão)</span>
+    </div>
+    <input
+      id="sim-slider"
+      type="range"
+      min="5"
+      max="240"
+      step="5"
+      value="10"
+      aria-label="Minutos por dia"
+      class="w-full accent-[#8C7355] cursor-pointer h-2 bg-[#E8E2D9] rounded-lg"
+    />
+
+    <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1">
+      {presets.map((val) => (
+        <button
+          type="button"
+          data-preset={val}
+          class={`preset-btn px-2.5 py-1 rounded-full text-xs font-bold border transition cursor-pointer ${
+            val === 10
+              ? 'bg-[#8C7355] text-white border-[#8C7355]'
+              : 'bg-[#FAF8F5] text-stone-700 border-stone-200 hover:border-[#8C7355]'
+          }`}
+        >
+          {val >= 60 ? `${val / 60}h` : `${val}m`}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <!-- Dynamic Feedback Card -->
+  <div class="mt-5 p-4 rounded-2xl bg-[#FAF8F5] border border-[#E8DCCF] space-y-2">
+    <div class="flex items-center justify-between text-xs">
+      <span class="text-stone-500 font-medium">Leitura estimada:</span>
+      <span id="sim-chapters" class="font-bold text-stone-900">~2 capítulos / dia</span>
+    </div>
+    <div class="flex items-center justify-between text-xs">
+      <span class="text-stone-500 font-medium">Bíblia completa até:</span>
+      <span id="sim-completion" class="font-bold text-[#8C7355]">Abril de 2028</span>
+    </div>
+    <p id="sim-habit-msg" class="text-xs text-stone-600 pt-1 border-t border-stone-200/70 leading-relaxed">
+      Comece com pouco. 10 minutos por dia já criam o hábito que transforma sua rotina.
+    </p>
+  </div>
+
+  <!-- Simulate Completion CTA -->
+  <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
+    <button
+      type="button"
+      id="sim-complete-btn"
+      class="flex-1 py-3 px-4 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs sm:text-sm font-bold transition cursor-pointer flex items-center justify-center gap-2"
+    >
+      <span id="sim-complete-icon">✓</span>
+      <span id="sim-complete-label">Simular meta cumprida hoje</span>
+    </button>
+    <a
+      href="#planos"
+      class="py-3 px-4 rounded-xl bg-[#8C7355] hover:bg-[#7A6247] text-white text-xs sm:text-sm font-bold transition text-center"
+    >
+      Começar agora
+    </a>
+  </div>
+</div>
+
+<script>
+  const slider = document.getElementById('sim-slider') as HTMLInputElement | null;
+  const display = document.getElementById('sim-minutes-display');
+  const ring = document.getElementById('sim-progress-ring');
+  const chaptersEl = document.getElementById('sim-chapters');
+  const completionEl = document.getElementById('sim-completion');
+  const habitMsgEl = document.getElementById('sim-habit-msg');
+  const statusLabelEl = document.getElementById('sim-status-label');
+  const minusBtn = document.getElementById('sim-minus');
+  const plusBtn = document.getElementById('sim-plus');
+  const completeBtn = document.getElementById('sim-complete-btn');
+  const completeLabel = document.getElementById('sim-complete-label');
+  const streakText = document.getElementById('sim-streak-text');
+  const presetBtns = document.querySelectorAll('.preset-btn');
+  const speedBtns = document.querySelectorAll('.speed-btn');
+
+  const CIRCUMFERENCE = 2 * Math.PI * 84; // 527.79
+  const TOTAL_BIBLE_MINUTES = 4500; // ~75h
+  const MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+
+  let currentMinutes = 10;
+  let speedFactor = 1; // slow: 0.75, medium: 1, fast: 1.35
+  let isDone = false;
+  let streak = 1;
+
+  function formatMinutes(mins: number) {
+    if (mins < 60) return `${mins} min`;
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    return m === 0 ? `${h}h` : `${h}h ${m}m`;
+  }
+
+  function updateUI() {
+    if (!display || !ring || !slider) return;
+    slider.value = String(currentMinutes);
+    display.textContent = formatMinutes(currentMinutes);
+
+    const ratio = isDone ? 1 : Math.min(0.95, Math.max(0.18, currentMinutes / 120));
+    const offset = CIRCUMFERENCE - ratio * CIRCUMFERENCE;
+    ring.setAttribute('stroke-dashoffset', offset.toFixed(2));
+    ring.setAttribute('stroke', isDone ? '#10B981' : '#8C7355');
+
+    if (statusLabelEl) {
+      statusLabelEl.textContent = isDone ? 'meta cumprida hoje!' : 'meta de hoje';
+      statusLabelEl.className = isDone
+        ? 'text-xs text-emerald-600 font-bold mt-1'
+        : 'text-xs text-stone-500 font-semibold mt-1';
+    }
+
+    const chaptersPerDay = Math.max(1, Math.round((currentMinutes * speedFactor) / 4.2));
+    if (chaptersEl) {
+      chaptersEl.textContent = `~${chaptersPerDay} ${chaptersPerDay === 1 ? 'capítulo' : 'capítulos'} / dia`;
+    }
+
+    const effectiveMinutes = currentMinutes * speedFactor;
+    const daysToFinish = Math.max(15, Math.round(TOTAL_BIBLE_MINUTES / effectiveMinutes));
+    const targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + daysToFinish);
+    if (completionEl) {
+      completionEl.textContent = `${MONTHS[targetDate.getMonth()]} de ${targetDate.getFullYear()} (${daysToFinish} dias)`;
+    }
+
+    if (habitMsgEl) {
+      if (currentMinutes <= 10) {
+        habitMsgEl.textContent = `Comece com pouco! ${currentMinutes} minutos por dia cabem no café da manhã e constroem constância real.`;
+      } else if (currentMinutes <= 25) {
+        habitMsgEl.textContent = `Ritmo perfeito para ler a Bíblia inteira no ano sem pressa e sem culpa.`;
+      } else {
+        habitMsgEl.textContent = `Imersão profunda! Com ${formatMinutes(currentMinutes)}/dia você avança rápido com áudio e leitura combinados.`;
+      }
+    }
+
+    presetBtns.forEach((btn) => {
+      const val = Number((btn as HTMLElement).dataset.preset);
+      if (val === currentMinutes) {
+        btn.className = 'preset-btn px-2.5 py-1 rounded-full text-xs font-bold border transition cursor-pointer bg-[#8C7355] text-white border-[#8C7355]';
+      } else {
+        btn.className = 'preset-btn px-2.5 py-1 rounded-full text-xs font-bold border transition cursor-pointer bg-[#FAF8F5] text-stone-700 border-stone-200 hover:border-[#8C7355]';
+      }
+    });
+  }
+
+  slider?.addEventListener('input', (e) => {
+    isDone = false;
+    currentMinutes = Number((e.target as HTMLInputElement).value);
+    updateUI();
+  });
+
+  minusBtn?.addEventListener('click', () => {
+    isDone = false;
+    currentMinutes = Math.max(5, currentMinutes - 5);
+    updateUI();
+  });
+
+  plusBtn?.addEventListener('click', () => {
+    isDone = false;
+    currentMinutes = Math.min(240, currentMinutes + 5);
+    updateUI();
+  });
+
+  presetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      isDone = false;
+      currentMinutes = Number((btn as HTMLElement).dataset.preset || 10);
+      updateUI();
+    });
+  });
+
+  speedBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const s = (btn as HTMLElement).dataset.speed;
+      speedFactor = s === 'slow' ? 0.75 : s === 'fast' ? 1.35 : 1;
+      speedBtns.forEach((b) => {
+        b.className =
+          b === btn
+            ? 'speed-btn px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#8C7355] text-white transition cursor-pointer'
+            : 'speed-btn px-2 py-0.5 rounded-full text-[10px] font-bold text-stone-500 hover:text-stone-900 transition cursor-pointer';
+      });
+      updateUI();
+    });
+  });
+
+  completeBtn?.addEventListener('click', () => {
+    isDone = !isDone;
+    if (isDone) {
+      streak += 1;
+      if (streakText) streakText.textContent = `${streak} dias seguidos`;
+      if (completeLabel) completeLabel.textContent = 'Meta concluída! Testar outro tempo';
+    } else {
+      if (completeLabel) completeLabel.textContent = 'Simular meta cumprida hoje';
+    }
+    updateUI();
+  });
+
+  updateUI();
+</script>
