@@ -171,12 +171,13 @@ def render_image(post: dict, palette: dict, output_path: Path) -> None:
 
 
 def format_caption(post: dict) -> str:
-    """Monta a legenda devocional seguindo a estrutura da Skill."""
+    """Monta a legenda devocional seguindo a estrutura da Skill + CTA do App."""
     return (
         f"{post['caption_open']}\n\n"
         f"{post['caption_body']}\n\n"
         f"🙏 Oração: {post['prayer']}\n\n"
         f"{post['cta']}\n\n"
+        f"🎧 Leia e ouça a Bíblia narrada em tempo real no link da bio → @simpledobiblia\n\n"
         f"{post['hashtags']}"
     )
 
