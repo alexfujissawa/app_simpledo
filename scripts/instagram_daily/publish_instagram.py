@@ -6,6 +6,7 @@ import json
 import os
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -43,8 +44,12 @@ def graph_request(endpoint: str, params: dict, method: str = "GET") -> dict:
     else:
         req = urllib.request.Request(url, data=encoded.encode("utf-8"), method="POST")
 
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as err:
+        body = err.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"Meta API HTTP {err.code} em {endpoint}: {body}") from err
 
 
 def wait_for_container(creation_id: str, access_token: str, timeout_s: int = 60) -> None:
